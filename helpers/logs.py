@@ -5,7 +5,7 @@ import pathlib
 
 MODE: str = "w"
 PATH = pathlib.Path(__file__).parent
-LOGPATH = PATH.parent.joinpath("kirby.log")
+LOGPATH = PATH.parent.joinpath("ruby.log")
 
 
 def setup_logging() -> None:

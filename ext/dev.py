@@ -87,6 +87,8 @@ class Developer(commands.Cog):
     @commands.is_owner()
     async def custom_eval(self, ctx: commands.Context, *, argument: codeblock_converter):
         """ eval """
+        print(argument)
+
         await ctx.invoke(self.bot.get_command("jishaku py"), argument=argument)
 
 

@@ -1,13 +1,13 @@
 import asyncio
 
-from objects.bot import kirby
+from objects.bot import ruby
 from utils.config import bot_config
 from helpers.funcs import clear_console
 
 
 async def main() -> None:
-    async with kirby:
-        await kirby.start(bot_config.TOKEN, reconnect=True)
+    async with ruby:
+        await ruby.start(bot_config.TOKEN, reconnect=True)
 
 
 if __name__ == "__main__":

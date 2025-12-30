@@ -22,6 +22,7 @@ from utils.config import (
     tkt_config,
     roles_config,
     channels_config,
+    owners_config,
     emojis_config
     )
 
@@ -62,11 +63,13 @@ class TicketsOptions(ui.Select):
                 ticket_thread = interaction.guild.get_thread(ticket)
                 return await interaction.response.send_message(ticket_thread.jump_url, ephemeral=True)
 
-            if comms_closed(date_now):
+            # return await interaction.response.send_message("commissions are **closed** for now.", ephemeral=True)
+
+                """             if comms_closed(date_now):
                 return await interaction.response.send_message(
                     "commissions are **closed** on weekends.",
                     ephemeral=True
-                    )
+                    ) """
 
             terms_embed = base_embed(
                 title="terms & conditions",
@@ -101,14 +104,13 @@ class TicketsOptions(ui.Select):
                 wrn_embed = base_embed(description=f"-# {emojis_config.WARNING} you are not a **client**")
                 return await interaction.response.send_message(embed=wrn_embed, ephemeral=True)
 
-            if comms_closed(date_now):
+                """             if comms_closed(date_now):
                 return await interaction.response.send_message(
                     "commissions are **closed** on weekends.",
                     ephemeral=True
-                    )
+                    ) """
 
             return await interaction.response.send_modal(tickets.bot.ChangesDetails())
-
 
         if self.values[0] == bot_issues.option_name:
             ticket = await has_open_ticket(interaction, "bot issues")
@@ -121,14 +123,13 @@ class TicketsOptions(ui.Select):
                 wrn_embed = base_embed(description=f"-# {emojis_config.WARNING} you are not a **client**")
                 return await interaction.response.send_message(embed=wrn_embed, ephemeral=True)
 
-            if comms_closed(date_now):
+                """             if comms_closed(date_now):
                 return await interaction.response.send_message(
                     "commissions are **closed** on weekends.",
                     ephemeral=True
-                    )
+                    ) """
 
             return await interaction.response.send_modal(tickets.bot.IssuesDetails())
-
 
         if self.values[0] == fees.option_name:
             fees: TicketOption = tkt_config.TKT_OPTIONS.get("fees")
@@ -136,8 +137,8 @@ class TicketsOptions(ui.Select):
 
             client_roles: tuple[int] = (roles_config.CLIENT, roles_config.PREV_CLIENT)
             prev_client_role = interaction.guild.get_role(client_roles[1])
-            elias = interaction.client.application.owner
 
+            elias = interaction.guild.get_member(owners_config.ELIAS)
             ticket = await has_open_ticket(interaction, "fees")
 
             if ticket:

@@ -9,9 +9,9 @@ from discord.ext import commands
 from asyncpg.exceptions import DuplicateObjectError
 
 from ext import EXTENSIONS
-from ext.help import KirbyHelp
+from ext.help import RubyHelp
 from helpers.logs import setup_logging
-from utils.config import bot_config, asyncpg_config
+from utils.config import bot_config, asyncpg_config, owners_config
 
 
 from helpers.funcs import (
@@ -22,10 +22,9 @@ from helpers.funcs import (
 
 # developed & maintained by elias
 
-
-class Kirby(commands.Bot):
+class Ruby(commands.Bot):
     def __init__(self) -> None:
-        """ kirby's bot object """
+        """ ruby's bot object """
 
         self.schema_file = "schema.sql"
 
@@ -41,8 +40,13 @@ class Kirby(commands.Bot):
             command_prefix = commands.when_mentioned_or(
                 bot_config.PREFIX
                 ),
+            owner_ids = {
+                owners_config.ELIAS,
+                owners_config.ALT,
+                owners_config.ALT2
+                },
             max_messages = bot_config.MAX_CACHED_MSGS,
-            help_command = KirbyHelp(),
+            help_command = RubyHelp(),
             case_insensitive = True,
             intents = intents,
                 )
@@ -83,7 +87,7 @@ class Kirby(commands.Bot):
                 self.add_view(view)
 
 
-kirby = Kirby()
+ruby = Ruby()
 setup_logging()
 
 os.environ["JISHAKU_NO_UNDERSCORE"] = "True"

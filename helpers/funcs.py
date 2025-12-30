@@ -38,7 +38,7 @@ async def populate_tables(bot: commands.Bot) -> None:
     Parameters
     ----------
     bot: `commands.Bot`
-        the bot object (kirby) to access the db pool attr
+        the bot object to access the db pool attr
     """
 
     transaction_types: list[tuple] = [

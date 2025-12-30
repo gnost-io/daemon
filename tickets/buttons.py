@@ -13,6 +13,7 @@ from utils.config import (
     payment_methods_config,
     roles_config,
     channels_config,
+    owners_config,
     emojis_config
     )
 
@@ -29,7 +30,7 @@ class FormLayout(ui.View):
     async def show_raw_layout(self, interaction: Interaction, button: ui.Button) -> None:
         layout_msg: str = dedent(
             """ 
-            -# - **name:**                             | example: kirby
+            -# - **name:**                             | example: ruby
             -# - **pfp**                                   | URL or send in the ticket
             -# - **theme/colour**              | hexcode for embeds. example: #ffffff
             -# - **prefix**                              | example: "!" ("/" for slash cmds)
@@ -55,7 +56,7 @@ class FormLayout(ui.View):
         layout_msg: str = dedent(
             """
             ```
-            -# - **name:**                             | example: kirby
+            -# - **name:**                             | example: ruby
             -# - **pfp**                                   | URL or send in the ticket
             -# - **theme/colour**              | hexcode for embeds. example: #ffffff
             -# - **prefix**                              | example: "!" ("/" for slash cmds)
@@ -160,7 +161,7 @@ class OrderConfirmation(ui.View):
         bot_order: TicketOption = tkt_config.TKT_OPTIONS.get("bot_order")
         ticket_name: str = f"{bot_order.ticket_name} - {interaction.user.name}"
 
-        elias = interaction.client.application.owner
+        elias = interaction.guild.get_member(owners_config.ELIAS)
         ticket_channel = interaction.guild.get_channel(channels_config.TICKETS)
 
         ticket = await has_open_ticket(interaction, "bot order")
@@ -214,8 +215,8 @@ class DonationConfirmation(ui.View):
     async def proceed_to_donate(self, interaction: Interaction, button: ui.Button) -> None:
         donation: TicketOption = tkt_config.TKT_OPTIONS.get("donation")
         ticket_name: str = f"{donation.ticket_name} - {interaction.user.name}"
-        elias = interaction.client.application.owner
 
+        elias = interaction.guild.get_member(owners_config.ELIAS)
         ticket = await has_open_ticket(interaction, "donation")
 
         if ticket:

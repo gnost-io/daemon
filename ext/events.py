@@ -1,4 +1,5 @@
 import discord
+from discord import abc
 from discord.ext import commands
 
 import tickets
@@ -7,6 +8,7 @@ from utils.embeds import base_embed
 from utils.config import (
     bot_config,
     channels_config,
+    roles_config,
     emojis_config
     )
 
@@ -41,6 +43,9 @@ class Events(commands.Cog):
 
         welc_channel = member.guild.get_channel(channels_config.CHAT)
         ticket_channel = member.guild.get_channel(channels_config.TICKETS)
+        base_role = member.guild.get_role(roles_config.BASE)
+
+        await member.add_roles(base_role)
 
         welc_embed = base_embed(
             description=f"-# check {ticket_channel.mention} to order a **custom bot**"
@@ -50,11 +55,25 @@ class Events(commands.Cog):
 
 
     @commands.Cog.listener()
+    async def on_guild_channel_update(self, before: abc.GuildChannel, after: abc.GuildChannel) -> None:
+        if not isinstance(before, discord.TextChannel):
+            return
+
+        channel = after.guild.get_channel(after.id)
+        await channel.edit(nsfw=False)
+
+
+    @commands.Cog.listener()
     async def on_message(self, message: discord.Message) -> None:
         """ triggers when a member boosts the guild """
 
         if not message.guild or message.guild.id != bot_config.MAIN_GUILD:
             return
+
+        keywords: tuple[str] = ("bleed http://", "bleed https://")
+
+        if any(keyword in message.content.lower() for keyword in keywords):
+            await message.delete()
 
         message_types: list = [
             discord.MessageType.premium_guild_subscription,

@@ -14,6 +14,7 @@ from utils.config import (
     TicketOption,
     tkt_config,
     channels_config,
+    owners_config,
     emojis_config
     )
 
@@ -59,8 +60,8 @@ class ChangesDetails(ui.Modal, title="bot changes details"):
         bot_changes: TicketOption = tkt_config.TKT_OPTIONS.get("bot_changes")
         ticket_name: str = f"{bot_changes.ticket_name} - {interaction.user.name}"
         ticket_channel = interaction.guild.get_channel(channels_config.TICKETS)
-        elias = interaction.client.application.owner
 
+        elias = interaction.guild.get_member(owners_config.ELIAS)
         creation = await ticket_channel.create_thread(name=ticket_name, invitable=False)
 
         embed = base_embed(
@@ -97,7 +98,7 @@ class ChangesDetails(ui.Modal, title="bot changes details"):
 class IssuesDetails(ui.Modal, title="bot issue(s) details"):
     bot_name = ui.TextInput(
         label="name of the bot",
-        placeholder="ex: kirby",
+        placeholder="ex: ruby",
         style=TextStyle.short,
         min_length=2,
         max_length=50
@@ -116,8 +117,8 @@ class IssuesDetails(ui.Modal, title="bot issue(s) details"):
         bot_issues: TicketOption = tkt_config.TKT_OPTIONS.get("bot_issues")
         ticket_name: str = f"{bot_issues.ticket_name} - {interaction.user.name}"
         ticket_channel = interaction.guild.get_channel(channels_config.TICKETS)
-        elias = interaction.client.application.owner
 
+        elias = interaction.guild.get_member(owners_config.ELIAS)
         creation = await ticket_channel.create_thread(name=ticket_name, invitable=False)
 
         embed = base_embed(
@@ -169,8 +170,8 @@ class InquiryDetails(ui.Modal, title="inquiry details"):
         inquiry: TicketOption = tkt_config.TKT_OPTIONS.get("inquiry")
         ticket_name: str = f"{inquiry.ticket_name} - {interaction.user.name}"
         ticket_channel = interaction.guild.get_channel(channels_config.TICKETS)
-        elias = interaction.client.application.owner
 
+        elias = interaction.guild.get_member(owners_config.ELIAS)
         creation = await ticket_channel.create_thread(name=ticket_name, invitable=False)
 
         embed = base_embed(

@@ -52,7 +52,7 @@ class HelpCategoriesView(ui.View):
         return False
 
 
-class KirbyHelp(commands.HelpCommand):
+class RubyHelp(commands.HelpCommand):
     def __init__(self) -> None:
 
         cmd_attrs = {
@@ -196,7 +196,7 @@ class KirbyHelp(commands.HelpCommand):
 class Help(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
-        help_command = KirbyHelp()
+        help_command = RubyHelp()
         help_command.cog = self
         bot.help_command = help_command
 

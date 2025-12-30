@@ -14,18 +14,12 @@ class Utility(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
 
-
-    @commands.command(
-        aliases=["av", "pfp"]
-        )
+    @commands.command(aliases=["av", "pfp"])
     @commands.guild_only()
     @commands.dynamic_cooldown(
-        CustomCooldown(
-            cooldown_config.RATE,
-            cooldown_config.PER
-            ),
-        type=commands.BucketType.user
-        )
+        CustomCooldown(cooldown_config.RATE, cooldown_config.PER),
+        type=commands.BucketType.user,
+    )
     async def avatar(self, ctx: commands.Context, *, user: Optional[User]) -> None:
         """
         shows a user's avatar
@@ -44,18 +38,12 @@ class Utility(commands.Cog):
 
         await ctx.send(embed=av_embed)
 
-
-    @commands.command(
-        aliases=["ub", "ubanner"]
-        )
+    @commands.command(aliases=["ub", "ubanner"])
     @commands.guild_only()
     @commands.dynamic_cooldown(
-        CustomCooldown(
-            cooldown_config.RATE,
-            cooldown_config.PER
-            ),
-        type=commands.BucketType.user
-        )
+        CustomCooldown(cooldown_config.RATE, cooldown_config.PER),
+        type=commands.BucketType.user,
+    )
     async def banner(self, ctx: commands.Context, *, user: Optional[User]) -> None:
         """
         shows a user's banner
@@ -77,16 +65,12 @@ class Utility(commands.Cog):
 
         await ctx.send(embed=bnr_embed)
 
-
     @commands.command(aliases=["ss"])
     @commands.guild_only()
     @commands.dynamic_cooldown(
-        CustomCooldown(
-            cooldown_config.RATE,
-            cooldown_config.PER
-            ),
-        type=commands.BucketType.user
-        )
+        CustomCooldown(cooldown_config.RATE, cooldown_config.PER),
+        type=commands.BucketType.user,
+    )
     async def screenshot(self, ctx: commands.Context, *, page_url: str) -> None:
         """
         returns a screenshot of a webpage
@@ -102,7 +86,7 @@ class Utility(commands.Cog):
         params: dict = {
             "url": page_url,
             "screenshot": "True",
-            }
+        }
 
         async with ClientSession() as cs:
             async with cs.get(request_url, params=params) as response:
@@ -111,16 +95,12 @@ class Utility(commands.Cog):
 
         await ctx.send((json_data["data"]["screenshot"]["url"]))
 
-
     @commands.command(aliases=["ce"])
     @commands.guild_only()
     @commands.dynamic_cooldown(
-        CustomCooldown(
-            cooldown_config.RATE,
-            cooldown_config.PER
-            ),
-        type=commands.BucketType.user
-        )
+        CustomCooldown(cooldown_config.RATE, cooldown_config.PER),
+        type=commands.BucketType.user,
+    )
     async def buildembed(self, ctx: commands.Context, *, code: str) -> None:
         """
         creates an embed from scratch

@@ -19,7 +19,7 @@ from utils.config import (
 class ChangeMonthlyPlan(ui.Modal, title="change monthly plan"):
     bot_or_website = ui.TextInput(
         label="name of the bot to change the plan of",
-        placeholder="ex: kirby",
+        placeholder="ex: ruby",
         style=TextStyle.short,
         min_length=2,
         max_length=85
@@ -97,7 +97,7 @@ class ChangeMonthlyPlan(ui.Modal, title="change monthly plan"):
 class ArchiveOrRestore(ui.Modal, title="archive or restore"):
     bot_or_website = ui.TextInput(
         label="name of the bot to archive or restore",
-        placeholder="ex: kirby",
+        placeholder="ex: ruby",
         style=TextStyle.short,
         min_length=2,
         max_length=85

@@ -51,7 +51,7 @@ class Tasks(commands.Cog):
 
         os.system(bot_config.DUMP_QUERY)
 
-        file = File(f"{os.getcwd()}/kirby.sql")
+        file = File(f"{os.getcwd()}/ruby.sql")
         await channel.send(f"-# daily database backup ({formatted_date})", file=file)
 
         new_reset_date = reset_date + datetime.timedelta(days=1)

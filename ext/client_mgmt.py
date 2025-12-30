@@ -28,7 +28,7 @@ from utils.config import (
     )
 
 
-class AutoPayment(commands.Cog):
+class ClientManagement(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
         self.paginator = StaticPaginator
@@ -55,7 +55,7 @@ class AutoPayment(commands.Cog):
         )
     @commands.is_owner()
     async def bots(self, ctx: commands.Context) -> Any:
-        """ a group command to ease the management of clients' bots """
+        """ a group command to easily manage clients & bots info """
 
         if not ctx.invoked_subcommand:
             await ctx.send_help(ctx.command)
@@ -71,30 +71,28 @@ class AutoPayment(commands.Cog):
         type=commands.BucketType.user
         )
     async def myinfo(self, ctx: commands.Context) -> None:
-        """ shows info about your owned bots and websites """
-
-        owned_bots: str = ""
-        # owned_webs: str = ""
+        """ shows info about your owned bots """
 
         client = ctx.author
+        owned_bots: str = ""
         view = ClientActionsView(ctx.author.id)
 
-        clients_bots_data = await self.bot.db.fetch(
+        bots_data = await self.bot.db.fetch(
             """
             SELECT *
             FROM clients_bots
             WHERE client_user_id = $1
             """, client.id)
 
-        if not clients_bots_data:
+        if not bots_data:
             raise SomethingFailed(f"{client.mention} is not a **client**")
 
         embed = base_embed()
         embed.set_thumbnail(url=client.display_avatar)
         embed.set_author(name=client.name, icon_url=client.display_avatar)
 
-        if clients_bots_data:
-            for owned_bot in clients_bots_data:
+        if bots_data:
+            for owned_bot in bots_data:
                 bot_name = owned_bot.get("bot_name")
                 payment_date = owned_bot.get("payment_date")
                 payment_plan_id = owned_bot.get("payment_plan_id")
@@ -138,7 +136,7 @@ class AutoPayment(commands.Cog):
         """
 
         dev_mode: bool = False
-        user_flag: str = "--u"
+        user_flag: str = "-u"
 
         count: int = 0
         trs_total: float = 0
@@ -167,7 +165,7 @@ class AutoPayment(commands.Cog):
 
         bot_id: int = bot_data.get("bot_id")
 
-        bot_transactions_data = await self.bot.db.fetch(
+        bot_trs_data = await self.bot.db.fetch(
             """
             SELECT *
             FROM bot_transactions
@@ -175,10 +173,10 @@ class AutoPayment(commands.Cog):
             ORDER BY transaction_date DESC
             """, bot_id)
 
-        if not bot_transactions_data:
+        if not bot_trs_data:
             raise SomethingFailed("no logged transactions **found** for that bot")
 
-        for count, table in enumerate(bot_transactions_data, start=1):
+        for count, table in enumerate(bot_trs_data, start=1):
             tr_type: str = await self.bot.db.fetchval(
                 """ 
                 SELECT type_name
@@ -663,4 +661,4 @@ class AutoPayment(commands.Cog):
 
 
 async def setup(bot: commands.Bot) -> None:
-    await bot.add_cog(AutoPayment(bot))
+    await bot.add_cog(ClientManagement(bot))

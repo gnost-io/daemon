@@ -24,7 +24,7 @@ from utils.config import (
 class Payment(ui.Modal, title="cashapp payment"):
     bot_name = ui.TextInput(
         label="name of the bot you're paying for",
-        placeholder="ex: kirby",
+        placeholder="ex: ruby",
         style=TextStyle.short,
         min_length=2,
         max_length=80
